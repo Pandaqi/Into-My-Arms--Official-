@@ -42,8 +42,8 @@ func _ready():
 	admob.connect("rewarded_video_closed", self, "on_rewarded_video_closed")
 	admob.connect("rewarded", self, "on_rewarded")
 	
-	get_tree().get_root().add_child(admob) 
-	load_rewarded_video()
+	get_tree().get_root().call_deferred("add_child", admob)
+	call_deferred("load_rewarded_video")
 
 func active():
 	return admob._admob_singleton != null
