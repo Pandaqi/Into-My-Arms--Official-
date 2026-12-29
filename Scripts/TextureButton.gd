@@ -150,7 +150,7 @@ func _ready():
 	change_state('default')
 
 func play_sound(path):
-	if not Global.has_method("get_soundfx_level"):
+	if Engine.editor_hint or not Global.has_method("get_soundfx_level"):
 		return
 	
 	# mobile controls don't get sound effects (unnecessary and annoying)
